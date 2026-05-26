@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Image Crop and Background Remover by ampmie152</title>
+
+    <link rel="canonical" href="https://ampmie-wrk.github.io/pub-crop-remove-bg/" />
+
+    <meta name="description" content="Free Online Image Crop and Background Remover by ampmie152 - เครื่องมือออนไลน์ฟรีสำหรับตัดและลบพื้นหลังภาพ">
+    <meta name="keywords" content="Image Cropper, Background Remover, Free Tool, Online Tool, ampmie152">
+    <meta name="author" content="ampmie152">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ampmie-wrk.github.io/pub-crop-remove-bg/">
+    <meta property="og:title" content="Free Online Image Crop and Background Remover by ampmie152">
+    <meta property="og:description" content="เครื่องมือออนไลน์ฟรีสำหรับตัดและลบพื้นหลังภาพ">
+    <meta property="og:image" content="https://ampmie-wrk.github.io/pub-crop-remove-bg/screenshot.png">
+    <meta property="twitter:card" content="summary_large_image">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cropper.css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Cropper.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+        }
+        
+        .checkerboard {
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(45deg, #e5e7eb 25%, transparent 25%), 
+                linear-gradient(-45deg, #e5e7eb 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #e5e7eb 75%), 
+                linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        /* Customize Cropper theme to match Tailwind blue */
+        .cropper-view-box,
+        .cropper-face {
+            border-radius: 4px;
+        }
+        .cropper-line {
+            background-color: #3b82f6;
+        }
+        .cropper-point {
+            background-color: #3b82f6;
+        }
+        
+        #result-canvas {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-gray-800">
+    <center>
+        <iframe border="0" src="https://www.trip.com/partners/ad/DB17367065?Allianceid=5622072&SID=131172840&trip_sub1=crop-remove-bg-top" style="width:728px;height:90px" frameborder="0" scrolling="no" style="border:none" id="DB17367065"></iframe>
+    </center>
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 py-4 px-6 z-10">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-blue-100 text-blue-600 rounded-lg hidden sm:block">
+                    <i data-lucide="scissors"></i>
+                </div>
+                <h1 class="text-lg md:text-xl font-bold text-gray-900">Free Online Image Crop and Background Remover by ampmie152</h1>
+            </div>
+            <a href="#" onclick="location.reload()" class="text-sm font-medium text-gray-500 hover:text-gray-900 transition flex-shrink-0 ml-4">Start Over</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+     
+    <main class="flex-grow flex items-center justify-center p-6 max-w-6xl mx-auto w-full">
+        <iframe border="0" src="https://www.trip.com/partners/ad/DB17366883?Allianceid=5622072&SID=131172840&trip_sub1=crop-remove-bg-side" style="width:120px;height:600px" frameborder="0" scrolling="no" style="border:none" id="DB17366883"></iframe>
+        <!-- State 1: Upload (Default) -->
+        <div id="state-upload" class="w-full max-w-2xl bg-white rounded-2xl shadow-sm border-2 border-dashed border-gray-300 p-8 md:p-12 text-center flex flex-col items-center justify-center min-h-[500px] transition-colors">
+            <div class="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mb-4 pointer-events-none">
+                <i data-lucide="image-plus" class="w-8 h-8"></i>
+            </div>
+            <h2 class="text-2xl font-semibold mb-2 pointer-events-none">Upload an Image</h2>
+            
+            <!-- Summary -->
+            <p class="text-gray-500 mb-6 max-w-md pointer-events-none">Easily crop your images and remove unwanted background colors in seconds right in your browser. No installation or signup required!</p>
+            
+            <!-- Instructions -->
+            <div class="text-left bg-gray-50 p-5 rounded-xl border border-gray-100 mb-8 pointer-events-none w-full max-w-lg shadow-inner">
+                <h3 class="font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-blue-500"></i> How to use:
+                </h3>
+                <ol class="list-decimal list-inside text-sm text-gray-600 space-y-2">
+                    <li><strong>Upload:</strong> Drag & drop or select an image file below.</li>
+                    <li><strong>Crop:</strong> Adjust the frame to select the area you want to keep.</li>
+                    <li><strong>Remove BG:</strong> Click on the color you want to make transparent.</li>
+                    <li><strong>Download:</strong> Adjust the tolerance if needed, and save your PNG!</li>
+                </ol>
+            </div>
+            
+            <label class="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-medium transition flex items-center gap-2 shadow-sm">
+                <i data-lucide="upload" class="w-5 h-5"></i>
+                Choose File or Drag Here
+                <input type="file" id="file-input" class="hidden" accept="image/*">
+            </label>
+        </div>
+
+        <!-- State 2: Crop -->
+        <div id="state-crop" class="w-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hidden flex-col lg:flex-row h-[80vh] min-h-[500px]">
+            <div class="lg:w-3/4 w-full flex-grow bg-gray-900 relative flex items-center justify-center p-4 overflow-hidden">
+                <div class="w-full h-full relative flex items-center justify-center">
+                    <img id="image-to-crop" class="max-w-full max-h-full block">
+                </div>
+            </div>
+            <div class="lg:w-1/4 w-full p-6 bg-white flex flex-col flex-shrink-0 border-t lg:border-t-0 lg:border-l border-gray-100 overflow-y-auto">
+                <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">
+                    <span class="bg-blue-100 text-blue-700 w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span>
+                    Crop Image
+                </h3>
+                <p class="text-sm text-gray-500 mb-6">Adjust the handles to frame the portion of the image you want to keep.</p>
+                
+                <div class="flex flex-col gap-3 mt-auto">
+                    <button id="btn-apply-crop" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-xl font-medium transition flex items-center justify-center gap-2">
+                        <i data-lucide="check" class="w-5 h-5"></i>
+                        Apply Crop
+                    </button>
+                    <button onclick="resetApp()" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-3 rounded-xl font-medium transition">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- State 3: Remove Background -->
+        <div id="state-remove-bg" class="w-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hidden flex-col lg:flex-row h-[80vh] min-h-[500px]">
+            <div class="lg:w-3/4 w-full flex-grow checkerboard relative flex items-center justify-center p-4 border-b lg:border-b-0 lg:border-r border-gray-200 overflow-hidden">
+                <!-- Message overlay -->
+                <div id="click-instruction" class="absolute top-6 bg-white/90 backdrop-blur px-4 py-2 rounded-lg shadow-sm border border-gray-200 text-sm font-medium text-gray-700 pointer-events-none z-10 flex items-center gap-2 animate-pulse">
+                    <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-blue-500"></i>
+                    Click a color on the image to remove it
+                </div>
+                <!-- Canvas -->
+                <canvas id="result-canvas" class="shadow-md rounded border border-gray-200/50 transition-opacity max-w-full max-h-full object-contain"></canvas>
+            </div>
+            
+            <div class="lg:w-1/4 w-full p-6 bg-white flex flex-col flex-shrink-0 overflow-y-auto">
+                <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">
+                    <span class="bg-blue-100 text-blue-700 w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span>
+                    Remove Color
+                </h3>
+                
+                <div class="bg-blue-50 p-3 rounded-lg border border-blue-100 mb-6">
+                    <p class="text-xs text-blue-800 leading-relaxed">
+                        Click on the image to select the background color you want to make transparent. Adjust tolerance to refine.
+                    </p>
+                </div>
+
+                <div class="mb-6">
+                    <label class="flex justify-between text-sm font-medium text-gray-700 mb-2">
+                        Tolerance
+                        <span id="tolerance-val" class="text-blue-600">20%</span>
+                    </label>
+                    <input type="range" id="tolerance" min="0" max="100" value="20" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                </div>
+
+                <div class="flex items-center justify-between mb-8 pb-6 border-b border-gray-100">
+                    <span class="text-sm font-medium text-gray-700">Selected Color:</span>
+                    <div class="flex items-center gap-2">
+                        <div id="color-preview" class="w-8 h-8 rounded-full border-2 border-gray-200 checkerboard overflow-hidden relative">
+                            <div id="color-preview-inner" class="absolute inset-0"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-3 mt-auto">
+                    <button id="btn-reset-bg" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-3 rounded-xl font-medium transition flex items-center justify-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        Reset Image
+                    </button>
+                    <button id="btn-download" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-xl font-medium transition flex items-center justify-center gap-2 shadow-sm">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        Download PNG
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    
+    <center>
+        <iframe border="0" src="https://www.trip.com/partners/ad/DB17367135?Allianceid=5622072&SID=131172840&trip_sub1=crop-remove-bg-bottom" style="width:300px;height:250px" frameborder="0" scrolling="no" style="border:none" id="DB17367135"></iframe>
+    </center>
+
+    <!-- Footer & Support Section -->
+    <footer class="bg-white border-t border-gray-200 py-8 mt-auto shrink-0 relative z-10">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-4 text-center">
+            
+            <!-- Support Section -->
+            <div class="flex flex-col items-center justify-center gap-3">
+                <p class="text-sm font-semibold text-gray-700">Please support me!</p>
+                <!-- Buy Me A Coffee Snippet -->
+                <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="ampmie152" data-color="#5F7FFF" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00" ></script>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-sm text-gray-500 font-medium mt-2">
+                &copy; <script>document.write(new Date().getFullYear())</script> ampmie152. All rights reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Message Box (Instead of Alert) -->
+    <div id="message-box" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 pointer-events-none z-50 flex items-center gap-2">
+        <i data-lucide="info" class="w-5 h-5 text-blue-400"></i>
+        <span id="message-text">Message</span>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // DOM Elements
+        const fileInput = document.getElementById('file-input');
+        const stateUpload = document.getElementById('state-upload');
+        const stateCrop = document.getElementById('state-crop');
+        const stateRemoveBg = document.getElementById('state-remove-bg');
+        
+        const imageToCrop = document.getElementById('image-to-crop');
+        const btnApplyCrop = document.getElementById('btn-apply-crop');
+        
+        const resultCanvas = document.getElementById('result-canvas');
+        const ctx = resultCanvas.getContext('2d', { willReadFrequently: true });
+        
+        const toleranceSlider = document.getElementById('tolerance');
+        const toleranceVal = document.getElementById('tolerance-val');
+        const btnDownload = document.getElementById('btn-download');
+        const btnResetBg = document.getElementById('btn-reset-bg');
+        const colorPreviewInner = document.getElementById('color-preview-inner');
+        const clickInstruction = document.getElementById('click-instruction');
+        
+        // Application State
+        let cropper = null;
+        let originalCroppedImageData = null; // Stores unmodified cropped pixels
+        let targetColor = null; // {r, g, b}
+
+        // 1. File Upload Logic
+        function handleFile(file) {
+            if (!file) return;
+
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                showMessage('Please select a valid image file.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                imageToCrop.onload = () => {
+                    // Switch UI State
+                    stateUpload.classList.add('hidden');
+                    stateUpload.classList.remove('flex');
+                    stateCrop.classList.remove('hidden');
+                    stateCrop.classList.add('flex');
+                    
+                    // Delay Cropper initialization slightly so the UI fully renders.
+                    // This prevents the cropper from calculating a 0x0 container size.
+                    setTimeout(() => {
+                        if (cropper) cropper.destroy();
+                        cropper = new Cropper(imageToCrop, {
+                            viewMode: 1, // Restricts crop box to fit in the canvas
+                            background: false,
+                            autoCropArea: 0.9,
+                            responsive: true,
+                        });
+                    }, 50);
+                };
+                imageToCrop.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        fileInput.addEventListener('change', (e) => {
+            handleFile(e.target.files[0]);
+        });
+
+        // Drag and Drop Events
+        stateUpload.addEventListener('dragover', (e) => {
+            e.preventDefault(); // Prevent default to allow drop
+            stateUpload.classList.add('border-blue-500', 'bg-blue-50');
+            stateUpload.classList.remove('border-gray-300', 'bg-white');
+        });
+
+        stateUpload.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            stateUpload.classList.remove('border-blue-500', 'bg-blue-50');
+            stateUpload.classList.add('border-gray-300', 'bg-white');
+        });
+
+        stateUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            stateUpload.classList.remove('border-blue-500', 'bg-blue-50');
+            stateUpload.classList.add('border-gray-300', 'bg-white');
+            
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        // 2. Apply Crop Logic
+        btnApplyCrop.addEventListener('click', () => {
+            if (!cropper) return;
+            
+            // Get cropped canvas
+            const croppedCanvas = cropper.getCroppedCanvas({
+                imageSmoothingEnabled: true,
+                imageSmoothingQuality: 'high',
+            });
+
+            if (!croppedCanvas) {
+                showMessage('Failed to crop the image. Please try again.');
+                return;
+            }
+
+            // Set up main result canvas
+            resultCanvas.width = croppedCanvas.width;
+            resultCanvas.height = croppedCanvas.height;
+            
+            // Draw cropped image to our interactive canvas
+            ctx.drawImage(croppedCanvas, 0, 0);
+            
+            // Save the pristine original cropped pixels for background removal recalculations
+            originalCroppedImageData = ctx.getImageData(0, 0, resultCanvas.width, resultCanvas.height);
+            
+            // Switch UI State
+            stateCrop.classList.add('hidden');
+            stateCrop.classList.remove('flex');
+            stateRemoveBg.classList.remove('hidden');
+            stateRemoveBg.classList.add('flex');
+            
+            // Reset BG removal state
+            targetColor = null;
+            colorPreviewInner.style.backgroundColor = 'transparent';
+            toleranceSlider.value = 20;
+            toleranceVal.innerText = '20%';
+            clickInstruction.style.display = 'flex';
+        });
+
+        // 3. Background Removal Logic
+        resultCanvas.addEventListener('click', (e) => {
+            if (!originalCroppedImageData) return;
+            
+            // Hide instruction overlay on first click
+            clickInstruction.style.display = 'none';
+
+            // Calculate exact pixel clicked, accounting for CSS scaling of the canvas
+            const rect = resultCanvas.getBoundingClientRect();
+            const scaleX = resultCanvas.width / rect.width;
+            const scaleY = resultCanvas.height / rect.height;
+            
+            const x = Math.floor((e.clientX - rect.left) * scaleX);
+            const y = Math.floor((e.clientY - rect.top) * scaleY);
+
+            // Bounds check
+            if(x < 0 || y < 0 || x >= resultCanvas.width || y >= resultCanvas.height) return;
+
+            // Get color from the original untouched image data
+            const pixelIndex = (y * resultCanvas.width + x) * 4;
+            const r = originalCroppedImageData.data[pixelIndex];
+            const g = originalCroppedImageData.data[pixelIndex + 1];
+            const b = originalCroppedImageData.data[pixelIndex + 2];
+            const a = originalCroppedImageData.data[pixelIndex + 3];
+
+            // If clicked on an already transparent pixel (alpha 0 in original), ignore
+            if (a === 0) return;
+
+            targetColor = { r, g, b };
+            colorPreviewInner.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+            
+            applyBackgroundRemoval();
+        });
+
+        toleranceSlider.addEventListener('input', (e) => {
+            toleranceVal.innerText = `${e.target.value}%`;
+            if (targetColor) {
+                applyBackgroundRemoval();
+            }
+        });
+
+        function applyBackgroundRemoval() {
+            if (!targetColor || !originalCroppedImageData) return;
+            
+            // Create a fresh copy of the image data to modify
+            const imgData = new ImageData(
+                new Uint8ClampedArray(originalCroppedImageData.data),
+                originalCroppedImageData.width,
+                originalCroppedImageData.height
+            );
+            
+            const data = imgData.data;
+            const toleranceVal = parseInt(toleranceSlider.value);
+            
+            // Max Euclidean distance for RGB is ~441.67
+            const maxDistance = 441.67; 
+            
+            // Small performance optimization by calculating target values outside loop
+            const tr = targetColor.r;
+            const tg = targetColor.g;
+            const tb = targetColor.b;
+
+            for (let i = 0; i < data.length; i += 4) {
+                const r = data[i];
+                const g = data[i + 1];
+                const b = data[i + 2];
+                const a = data[i + 3];
+
+                // Skip if already transparent
+                if (a === 0) continue;
+
+                // Calculate color distance
+                const distance = Math.sqrt(
+                    Math.pow(r - tr, 2) + 
+                    Math.pow(g - tg, 2) + 
+                    Math.pow(b - tb, 2)
+                );
+
+                // Convert to percentage
+                const matchPercentage = (distance / maxDistance) * 100;
+
+                // If within tolerance, make transparent
+                if (matchPercentage <= toleranceVal) {
+                    data[i + 3] = 0; // Alpha = 0
+                }
+            }
+            
+            // Put modified image data back onto the canvas
+            ctx.putImageData(imgData, 0, 0);
+        }
+
+        // 4. Auxiliary functions (Reset, Download, Notify)
+        btnResetBg.addEventListener('click', () => {
+            if (!originalCroppedImageData) return;
+            targetColor = null;
+            colorPreviewInner.style.backgroundColor = 'transparent';
+            clickInstruction.style.display = 'flex';
+            ctx.putImageData(originalCroppedImageData, 0, 0);
+            showMessage('Image reset to original crop.');
+        });
+
+        btnDownload.addEventListener('click', () => {
+            if (!originalCroppedImageData) return;
+            
+            // Create temporary link to trigger download
+            const link = document.createElement('a');
+            link.download = 'cropped-removed-bg.png';
+            link.href = resultCanvas.toDataURL('image/png');
+            link.click();
+            
+            showMessage('Download started!');
+        });
+
+        function resetApp() {
+            location.reload();
+        }
+
+        let messageTimeout;
+        function showMessage(text) {
+            const msgBox = document.getElementById('message-box');
+            const msgText = document.getElementById('message-text');
+            
+            msgText.innerText = text;
+            msgBox.classList.remove('opacity-0');
+            
+            clearTimeout(messageTimeout);
+            messageTimeout = setTimeout(() => {
+                msgBox.classList.add('opacity-0');
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
